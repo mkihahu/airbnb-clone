@@ -8,14 +8,14 @@ import { requireUser } from "@/lib/auth";
 import { MAX_INFANTS, MIN_ADULTS, PROCESSING_FEE_RATE } from "@/lib/booking-rules";
 const registerSchema = z.object({
     name: z.string().min(2),
-    email: z.string().email(),
+    email: z.email(),
     password: z.string().min(8)
 });
 const listingSchema = z.object({
     title: z.string().min(5),
     description: z.string().min(10),
-    imageSrc: z.string().url(),
-    imageGallery: z.array(z.string().url()).min(1).max(10),
+    imageSrc: z.url(),
+    imageGallery: z.array(z.url()).min(1).max(10),
     category: z.string().min(2),
     roomCount: z.coerce.number().int().min(1),
     bathroomCount: z.coerce.number().int().min(1),
